@@ -16,9 +16,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from scipy.stats import wilcoxon  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from eval.analyze import COLORS, INK, INK2, ROOT, count_assertions  # noqa: E402
+from eval.stats import holm, paired_test  # noqa: E402
 
 NAMES = {"minimal": "Minimal", "default": "Detailed (main)", "bug_focused": "Bug-focused",
          "google_genai:gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite", "deepseek:deepseek-flash": "DeepSeek Flash",
@@ -33,6 +34,7 @@ def load(files):
     d["valid_pct"] = d["valid"].astype(float) * 100
     d["mut_valid"] = d["mutation_score"].where(d["valid"])
     d["cost_cents"] = d["cost_usd"] * 100
+    d["total_time"] = d["gen_seconds"] + d["eval_seconds"]
     d["assertions"] = [count_assertions(ROOT / p) for p in d["suite"]]
     return d
 
@@ -41,14 +43,9 @@ def family(per_task, pairs, col="mutation_score"):
     out = []
     for a, b in pairs:
         x, y = per_task.loc[a][col].align(per_task.loc[b][col], join="inner")
-        diff = y - x
-        p = wilcoxon(x, y).pvalue if (diff.abs() > 1e-9).any() else 1.0
-        out.append([a, b, diff.mean(), int((diff.abs() > 1e-9).sum()), p])
-    run = 0.0
-    for rank, i in enumerate(np.argsort([r[4] for r in out])):
-        run = max(run, min(1.0, (len(out) - rank) * out[i][4]))
-        out[i].append(run)
-    return out
+        mean_diff, n_differ, _, p = paired_test(x, y)
+        out.append([a, b, mean_diff, n_differ, p])
+    return [r + [h] for r, h in zip(out, holm([r[4] for r in out]))]
 
 
 def main(kind):
@@ -63,7 +60,7 @@ def main(kind):
 
     cols = {"valid_pct": "valid suites %", "mutation_score": "mutation score % (invalid = 0)",
             "mut_valid": "mutation score %, valid only", "assertions": "assertions", "cost_cents": "cost (US cents, est.)",
-            "gen_seconds": "time (s)", "llm_calls": "LLM calls"}
+            "gen_seconds": "generation time (s)", "total_time": "total time (s)", "llm_calls": "LLM calls"}
     rep = d.groupby([by, "config", "rep"])[list(cols)].mean()
     mean, sd = d.groupby([by, "config"])[list(cols)].mean(), rep.groupby([by, "config"]).std()
     n = d.groupby([by, "config"]).size()
@@ -75,17 +72,21 @@ def main(kind):
                 md.append(f"| {NAMES[v]} | {c} | {n[v, c]} | " + " | ".join(
                     f"{mean.loc[(v, c), k]:.2f} ± {sd.loc[(v, c), k]:.2f}" for k in cols) + " |")
 
-    pt = d.groupby([by, "config", "task"])[["mutation_score", "assertions"]].mean()
+    pt = d.groupby([by, "config", "task"])[["mutation_score", "valid_pct"]].mean()
     fams = {f"{b} vs {a} within each {by}": [((v, a), (v, b)) for v in order]
             for a, b in combinations(configs, 2)}
     for c in configs:
         fams[f"{c}: differences between {kind}"] = [((a, c), (b, c)) for a, b in combinations(order, 2)]
-    md += ["", "## Mutation score: paired Wilcoxon tests (n = 30 functions)", ""]
-    for title, pairs in fams.items():
-        md += [f"### {title}", "", "| comparison | mean diff. | functions that differ | p | p (Holm) |", "|---|---|---|---|---|"]
-        for a, b, m, k, p, h in family(pt, pairs):
-            md.append(f"| {NAMES[b[0]]} {b[1]} − {NAMES[a[0]]} {a[1]} | {m:+.2f} | {k}/30 | {p:.4f} | {h:.4f} |")
-        md.append("")
+    for col, name in (("mutation_score", "Mutation score"), ("valid_pct", "Valid suites")):
+        md += ([""] if md[-1] else []) + [f"## {name}: paired Wilcoxon tests (n = 30 functions)", ""]
+        for title, pairs in fams.items():
+            rows = family(pt, pairs, col)
+            if not any(r[3] for r in rows):
+                continue  # identical everywhere (e.g. B1 and B2 are always valid)
+            md += [f"### {title}", "", "| comparison | mean diff. | functions that differ | p | p (Holm) |", "|---|---|---|---|---|"]
+            for a, b, m, k, p, h in rows:
+                md.append(f"| {NAMES[b[0]]} {b[1]} − {NAMES[a[0]]} {a[1]} | {m:+.2f} | {k}/30 | {p:.4f} | {h:.4f} |")
+            md.append("")
     (out / "summary.md").write_text("\n".join(md) + "\n")
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))

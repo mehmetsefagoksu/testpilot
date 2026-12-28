@@ -45,14 +45,14 @@ def run(cmd, cwd):
 
 def parse_junit(path):
     if not path.exists():
-        return {"collected": 0, "passed": 0, "failed": 0, "errors": 0}
+        return {"collected": 0, "passed": 0, "failed": 0, "errors": 0, "skipped": 0}
     root = ET.parse(path).getroot()
     suite = root if root.tag == "testsuite" else root.find("testsuite")
     n = int(suite.get("tests", 0))
     f = int(suite.get("failures", 0))
     e = int(suite.get("errors", 0))
     s = int(suite.get("skipped", 0))
-    return {"collected": n, "passed": n - f - e - s, "failed": f, "errors": e}
+    return {"collected": n, "passed": n - f - e - s, "failed": f, "errors": e, "skipped": s}
 
 
 def mode_tests():
@@ -60,7 +60,8 @@ def mode_tests():
     code, out, timed_out = run(pytest_cmd(["--junitxml=r.xml"]), d)
     res = parse_junit(d / "r.xml")
     res.update({"exit_code": code, "timed_out": timed_out,
-                "all_passed": code == 0 and res["collected"] > 0,
+                # pytest also exits with 0 when tests are skipped; a skipped test checks nothing
+                "all_passed": code == 0 and res["collected"] > 0 and res["passed"] == res["collected"],
                 "output": out[-MAX_OUTPUT:]})
     return res
 
@@ -98,7 +99,7 @@ def mode_mutation():
     for m in mutants:
         d = fresh_dir(m.read_text())
         code, _, timed_out = run(pytest_cmd(["-x"]), d)
-        # A mutant is KILLED if the suite fails, errors or times out on it.
+        # A mutant is KILLED if the suite fails, errors or times out on it (an endless loop is a bug, too).
         results.append({"id": m.name, "killed": code != 0, "timed_out": timed_out})
         shutil.rmtree(d, ignore_errors=True)
     killed = sum(r["killed"] for r in results)

@@ -1,0 +1,5 @@
+# For running the automated tests (python -m pytest tests)
+-r requirements.txt
+pytest>=8
+pytest-timeout>=2.3
+coverage>=7.6

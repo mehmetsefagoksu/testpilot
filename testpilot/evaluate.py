@@ -27,6 +27,7 @@ def evaluate_suite(task, test_src, details=None):
         "tests_collected": r["collected"],
         "tests_passed": r["passed"],
         "tests_failed": r["failed"] + r["errors"],
+        "tests_skipped": r.get("skipped", 0),
         "line_cov_raw": line_raw,
         "branch_cov_raw": branch_raw,
         "line_cov": line_raw if valid else 0.0,

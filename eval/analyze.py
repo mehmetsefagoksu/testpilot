@@ -17,8 +17,11 @@ Outputs (default results/analysis/):
 import argparse
 import ast
 import json
+import sys
 from itertools import combinations
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import matplotlib
 matplotlib.use("Agg")
@@ -26,7 +29,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from scipy.stats import wilcoxon  # noqa: E402
+
+from eval.stats import holm, paired_test  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIGS = ["B0", "B1", "B2"]
@@ -52,6 +56,7 @@ def load_runs(path):
     df = df.drop_duplicates(["model", "config", "task", "rep"], keep="last")
     df["valid_pct"] = df["valid"].astype(float) * 100
     df["cost_cents"] = df["cost_usd"] * 100
+    df["total_time"] = df["gen_seconds"] + df["eval_seconds"]  # without rate-limit waits
     df["assertions"] = [count_assertions(ROOT / p) for p in df["suite"]]
     return df
 
@@ -83,8 +88,9 @@ def main_table(df, human):
     metrics = [("valid_pct", "Valid suites (%)"), ("line_cov", "Line coverage (%)"),
                ("branch_cov", "Branch coverage (%)"), ("mutation_score", "Mutation score (%)")]
     extra = [("cost_cents", "Cost per function (US cents, est.)"), ("gen_seconds", "Generation time (s)"),
+             ("eval_seconds", "Scoring time (s)"), ("total_time", "Total time (s)"),
              ("input_tokens", "Input tokens"), ("output_tokens", "Output tokens"),
-             ("llm_calls", "LLM calls"), ("tool_calls", "Tool calls"), ("rounds", "Revision rounds"),
+             ("llm_calls", "LLM calls"), ("tool_calls", "Tool calls"), ("rounds", "Rejected submissions"),
              ("tests_collected", "Test functions per suite"), ("assertions", "Assertions per suite")]
     out = []
     for c in CONFIGS:
@@ -120,7 +126,7 @@ def per_task_table(df, human):
 def stats_table(df):
     """Paired two-sided Wilcoxon signed-rank tests on per-task means (n = number of tasks)."""
     metrics = {"mutation_score": "Mutation score (%)", "valid_pct": "Valid suites (%)",
-               "cost_cents": "Cost (US cents)", "gen_seconds": "Generation time (s)",
+               "cost_cents": "Cost (US cents)", "gen_seconds": "Generation time (s)", "total_time": "Total time (s)",
                "assertions": "Assertions per suite"}
     per_task = df.groupby(["config", "task"])[list(metrics)].mean()
     rows = []
@@ -130,20 +136,8 @@ def stats_table(df):
         for a, b in pairs:
             x, y = per_task.loc[a][col], per_task.loc[b][col]
             x, y = x.align(y, join="inner")
-            diff = y - x
-            nz = int((diff.abs() > 1e-9).sum())
-            if nz == 0:
-                stat, p = np.nan, 1.0
-            else:
-                res = wilcoxon(x, y, zero_method="wilcox", alternative="two-sided")
-                stat, p = res.statistic, res.pvalue
-            raw.append((a, b, diff.mean(), nz, stat, p, len(diff)))
-        # Holm correction over the three pairwise comparisons of this metric
-        order = np.argsort([r[5] for r in raw])
-        adj, running = [None] * len(raw), 0.0
-        for rank, i in enumerate(order):
-            running = max(running, min(1.0, (len(raw) - rank) * raw[i][5]))
-            adj[i] = running
+            raw.append((a, b, *paired_test(x, y), len(x)))
+        adj = holm([r[5] for r in raw])  # over the three pairwise comparisons of this metric
         for (a, b, md, nz, stat, p, n), pa in zip(raw, adj):
             rows.append({"metric": name, "comparison": f"{b} vs {a}", "mean difference": md,
                          "tasks": n, "tasks with a difference": nz, "W": stat,
@@ -259,7 +253,8 @@ def fig_per_task(pt, out):
 def fmt_table(t):
     cols = ["runs", "Valid suites (%)", "Line coverage (%)", "Branch coverage (%)", "Mutation score (%)",
             "Mutation score, valid suites only (%)", "Cost per function (US cents, est.)",
-            "Generation time (s)", "LLM calls", "Tool calls", "Revision rounds", "Test functions per suite",
+            "Generation time (s)", "Scoring time (s)", "Total time (s)", "LLM calls", "Tool calls",
+            "Rejected submissions", "Test functions per suite",
             "Assertions per suite",
             "Input tokens", "Output tokens"]
     lines = ["| metric | " + " | ".join(LABELS[c] for c in t.index) + " |",
@@ -292,8 +287,15 @@ def write_summary(df, t, pt, st, out, runs_path):
           f"= {len(df)} runs", "- ± values are the standard deviation across the 3 repetitions.",
           "- Cost is estimated from token counts and the provider's paid-tier price.", "",
           "## Main results", "", fmt_table(t), "",
+          "What the numbers mean:", "",
+          "- **Generation time** covers the model and the agent's own tool calls. **Scoring time** is our final "
+          "evaluation; invalid suites skip mutation testing, which shortens it. Rate-limit waits are excluded.",
+          "- **Tool calls** counts `run_tests`, `get_coverage` and checked submissions. A B2 submission check runs "
+          "two tools but counts once; `read_source` calls and the final evaluation are not counted.",
+          "- **Rejected submissions** is not the number of all revisions: the agent can also run and change its "
+          "tests before it submits.", "",
           "## Statistical tests", "",
-          "Paired two-sided Wilcoxon signed-rank tests on per-function means (n = 30), "
+          "Paired two-sided Wilcoxon signed-rank tests on per-function means (n = 30), tied differences share a rank, "
           "Holm-corrected over the three pairwise comparisons of each metric.", "",
           "| metric | comparison | mean diff. | functions that differ | p | p (Holm) | significant |",
           "|---|---|---|---|---|---|---|"]
@@ -338,7 +340,7 @@ def main():
     write_summary(df, t, pt, st, out, Path(args.runs).relative_to(ROOT) if Path(args.runs).is_relative_to(ROOT) else args.runs)
     print(f"{len(df)} runs analysed -> {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     print(t[["Valid suites (%)", "Mutation score (%)", "Cost per function (US cents, est.)",
-             "Generation time (s)"]].round(3).to_string())
+             "Generation time (s)", "Total time (s)"]].round(3).to_string())
 
 
 if __name__ == "__main__":

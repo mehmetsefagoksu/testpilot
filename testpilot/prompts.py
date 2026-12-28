@@ -63,6 +63,8 @@ def format_tests(r):
         head += " (the test run TIMED OUT)"
     if r["all_passed"]:
         return head + ". All tests pass."
+    if r.get("skipped") and not r["failed"] and not r["errors"]:
+        return head + f". {r['skipped']} skipped: every test must really run, so do not use skip or xfail."
     if r["collected"] == 0:
         return head + ". No tests were collected or the file failed to import.\n" + r["output"][-2000:]
     return head + ".\nFailures (pytest output):\n" + r["output"][-2500:]

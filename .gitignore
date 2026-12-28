@@ -15,3 +15,8 @@ work/
 
 # Editor extension files (not part of the project)
 .github/modernize/
+.agents/
+.claude/
+
+# pytest
+.pytest_cache/

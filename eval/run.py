@@ -1,6 +1,7 @@
 """Run experiments and append one JSON line per run to results/runs.jsonl.
 
-Resumable: a (config, task, rep) that is already in the results file is skipped.
+Resumable: a run that is already in the results file with the same model, settings, prompt, config,
+task and repetition is skipped. Every run also stores the code and package versions it used.
 
 Examples
     python -m eval.run --configs B0 --tasks 3 --reps 1        # quick try: 3 tasks, 1 repetition
@@ -14,21 +15,54 @@ If the provider's daily quota runs out, the script stops; run the same command a
 import argparse
 import json
 import os
+import platform
+import subprocess
 import sys
 import time
 import traceback
 from datetime import datetime, timezone
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from testpilot.agent import CONFIGS  # noqa: E402
+from testpilot.agent import CONFIGS, MAX_LLM_CALLS, MAX_REVISIONS  # noqa: E402
 from testpilot.evaluate import evaluate_suite  # noqa: E402
 from testpilot.llm import PRICES, DailyQuotaExceeded, get_model, model_name  # noqa: E402
 from testpilot.prompts import SYSTEMS  # noqa: E402
+from testpilot.sandbox import IMAGE  # noqa: E402
 from testpilot.tools import list_tasks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
+
+
+def settings():
+    """Model settings that change the output; None = provider default."""
+    temp = os.environ.get("TESTPILOT_TEMPERATURE", "").strip()
+    return {"thinking": os.environ.get("TESTPILOT_THINKING", "").strip() or None,
+            "temperature": float(temp) if temp else None}
+
+
+def environment():
+    """Versions of everything that produced a run, so that it can be traced and repeated."""
+    def out(*cmd):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=20, cwd=ROOT)
+            return p.stdout.strip() if p.returncode == 0 else ""
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+
+    packages = {}
+    for name in ("langchain", "langchain-google-genai", "langchain-openai"):
+        try:
+            packages[name] = version(name)
+        except PackageNotFoundError:
+            pass
+    return {"commit": out("git", "rev-parse", "--short", "HEAD") or None,
+            "uncommitted_changes": bool(out("git", "status", "--porcelain", "--", "testpilot", "eval", "sandbox", "data")),
+            "sandbox_image": out("docker", "image", "inspect", "--format", "{{.Id}}", IMAGE)[:19] or None,
+            "python": platform.python_version(), "packages": packages,
+            "max_revisions": MAX_REVISIONS, "max_llm_calls": MAX_LLM_CALLS}
 
 
 def done_keys(path):
@@ -39,7 +73,8 @@ def done_keys(path):
         if line.strip():
             r = json.loads(line)
             if r.get("status") == "ok":
-                keys.add((r["model"], r.get("prompt", "default"), r["config"], r["task"], r["rep"]))
+                keys.add((r["model"], r.get("thinking"), r.get("temperature"), r.get("prompt", "default"),
+                          r["config"], r["task"], r["rep"]))
     return keys
 
 
@@ -73,6 +108,7 @@ def main():
     done = done_keys(out)
     model = get_model()
     mname = model_name()
+    sett, env = settings(), environment()
     # Suites of the main experiment live in results/suites/<model>/; any other results file gets
     # its own folder, so a new experiment can never overwrite the main one's suites.
     suites = RESULTS / "suites" if out.resolve() == (RESULTS / "runs.jsonl").resolve() else RESULTS / "suites" / out.stem
@@ -80,10 +116,10 @@ def main():
 
     todo = [(rep, prompt, cfg, t) for rep in range(1, args.reps + 1) for prompt in args.prompts
             for cfg in args.configs for t in tasks
-            if (mname, prompt, cfg, t["dir"], rep) not in done]
+            if (mname, sett["thinking"], sett["temperature"], prompt, cfg, t["dir"], rep) not in done]
     print(f"{len(todo)} runs to do")
     for n, (rep, prompt, cfg, t) in enumerate(todo):
-        rec = {"model": mname, "prompt": prompt, "thinking": args.thinking, "config": cfg, "task": t["dir"], "rep": rep,
+        rec = {"model": mname, "prompt": prompt, **sett, "config": cfg, "task": t["dir"], "rep": rep, "env": env,
                "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         t0 = time.time()
         try:
