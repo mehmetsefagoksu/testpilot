@@ -1,0 +1,38 @@
+[
+ {
+  "id": "m000.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(2, len(lst), 2) if lst[i]%2 == 0])"
+ },
+ {
+  "id": "m001.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(1, len(lst), 3) if lst[i]%2 == 0])"
+ },
+ {
+  "id": "m002.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]/2 == 0])"
+ },
+ {
+  "id": "m003.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%3 == 0])"
+ },
+ {
+  "id": "m004.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 != 0])"
+ },
+ {
+  "id": "m005.py",
+  "line": 9,
+  "before": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 0])",
+  "after": "return sum([lst[i] for i in range(1, len(lst), 2) if lst[i]%2 == 1])"
+ }
+]

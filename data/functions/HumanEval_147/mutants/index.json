@@ -1,0 +1,128 @@
+[
+ {
+  "id": "m000.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i/i - i + 1 for i in range(1,n+1)]"
+ },
+ {
+  "id": "m001.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i + i + 1 for i in range(1,n+1)]"
+ },
+ {
+  "id": "m002.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i - i - 1 for i in range(1,n+1)]"
+ },
+ {
+  "id": "m003.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i - i + 2 for i in range(1,n+1)]"
+ },
+ {
+  "id": "m004.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i - i + 1 for i in range(2,n+1)]"
+ },
+ {
+  "id": "m005.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i - i + 1 for i in range(1,n-1)]"
+ },
+ {
+  "id": "m006.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = [i*i - i + 1 for i in range(1,n+2)]"
+ },
+ {
+  "id": "m007.py",
+  "line": 16,
+  "before": "A = [i*i - i + 1 for i in range(1,n+1)]",
+  "after": "A = None"
+ },
+ {
+  "id": "m008.py",
+  "line": 17,
+  "before": "ans = []",
+  "after": "ans = None"
+ },
+ {
+  "id": "m009.py",
+  "line": 19,
+  "before": "for j in range(i+1,n):",
+  "after": "for j in range(i-1,n):"
+ },
+ {
+  "id": "m010.py",
+  "line": 19,
+  "before": "for j in range(i+1,n):",
+  "after": "for j in range(i+2,n):"
+ },
+ {
+  "id": "m011.py",
+  "line": 20,
+  "before": "for k in range(j+1,n):",
+  "after": "for k in range(j-1,n):"
+ },
+ {
+  "id": "m012.py",
+  "line": 20,
+  "before": "for k in range(j+1,n):",
+  "after": "for k in range(j+2,n):"
+ },
+ {
+  "id": "m013.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]-A[j]+A[k])%3 == 0:"
+ },
+ {
+  "id": "m014.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]+A[j]-A[k])%3 == 0:"
+ },
+ {
+  "id": "m015.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]+A[j]+A[k])/3 == 0:"
+ },
+ {
+  "id": "m016.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]+A[j]+A[k])%4 == 0:"
+ },
+ {
+  "id": "m017.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]+A[j]+A[k])%3 != 0:"
+ },
+ {
+  "id": "m018.py",
+  "line": 21,
+  "before": "if (A[i]+A[j]+A[k])%3 == 0:",
+  "after": "if (A[i]+A[j]+A[k])%3 == 1:"
+ },
+ {
+  "id": "m019.py",
+  "line": 22,
+  "before": "ans += [(A[i],A[j],A[k])]",
+  "after": "ans = [(A[i],A[j],A[k])]"
+ },
+ {
+  "id": "m020.py",
+  "line": 22,
+  "before": "ans += [(A[i],A[j],A[k])]",
+  "after": "ans -= [(A[i],A[j],A[k])]"
+ }
+]

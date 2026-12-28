@@ -1,0 +1,43 @@
+{
+ "_note": "Mutants judged EQUIVALENT (behaviour identical on every input allowed by the function's docstring). Found by manually inspecting all 42 mutants that survive HumanEval's official tests, then confirmed by random differential testing (scripts/verify_equivalence.py). Excluded from the mutation score of ALL configurations.",
+ "HumanEval_39": {
+  "m005.py": "is_prime checks one extra divisor k <= p-2; any such divisor is a proper divisor, so the result is unchanged",
+  "m006.py": "min(sqrt(p)+1, p+1) equals min(sqrt(p)+1, p-1) for every p >= 2 where the loop matters",
+  "m007.py": "differs only for p = 4, which is not a Fibonacci number, so prime_fib never calls is_prime(4)",
+  "m013.py": "sequence starts 1,1 instead of 0,1; the generated Fibonacci values are the same for every valid n >= 1"
+ },
+ "HumanEval_94": {
+  "m001.py": "trial division up to n/2 instead of sqrt(n) gives the same primality result (only slower)",
+  "m015.py": "'>=' vs '>': when lst[i] == maxx, maxx is set to the same value"
+ },
+ "HumanEval_99": {
+  "m015.py": "num >= 0 vs num > 0 inside the '.5' branch: a value ending in '.5' is never 0",
+  "m019.py": "len(value) >= 0 vs > 0: value is never empty here (float('') would already raise)",
+  "m022.py": "the else branch (res = 0) is unreachable",
+  "m023.py": "the else branch (res = None) is unreachable"
+ },
+ "HumanEval_142": {
+  "m011.py": "this elif is only reached when i % 3 != 0, so i/3 != 0 is also always true there"
+ },
+ "HumanEval_143": {
+  "m005.py": "flg = 2 instead of 1: only flg == 0 is ever checked",
+  "m006.py": "flg = None instead of 1: only flg == 0 is ever checked",
+  "m011.py": "flg = 2 instead of 1: only flg == 0 is ever checked",
+  "m012.py": "flg = None instead of 1: only flg == 0 is ever checked",
+  "m016.py": "len(word) == 3 vs == 2: both lengths already give flg == 0, so the extra condition is redundant either way"
+ },
+ "HumanEval_147": {
+  "m002.py": "every A[i] shifts by -2 (= +1 mod 3); a sum of three shifts by +3, so divisibility by 3 is unchanged",
+  "m003.py": "every A[i] shifts by +1; a sum of three shifts by +3, so divisibility by 3 is unchanged",
+  "m006.py": "A gets one extra element, but the loops only use the first n"
+ },
+ "HumanEval_148": {
+  "m015.py": "'<=' vs '<': equal indices are impossible because planet1 == planet2 already returned ()"
+ },
+ "HumanEval_154": {
+  "m003.py": "extra start positions give slices shorter than len(b), which can never match",
+  "m005.py": "the extra start position gives a slice shorter than len(b), which can never match",
+  "m007.py": "the extra rotation offset gives a pattern slice shorter than len(b), which can never match",
+  "m010.py": "pat[j:j-l] looks empty, but pat has length 2l so the negative index j-l means j+l: identical slice for j < l; j = l repeats the j = 0 rotation"
+ }
+}

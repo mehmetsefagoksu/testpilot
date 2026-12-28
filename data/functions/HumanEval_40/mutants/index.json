@@ -1,0 +1,62 @@
+[
+ {
+  "id": "m000.py",
+  "line": 21,
+  "before": "for j in range(i + 1, len(l)):",
+  "after": "for j in range(i - 1, len(l)):"
+ },
+ {
+  "id": "m001.py",
+  "line": 21,
+  "before": "for j in range(i + 1, len(l)):",
+  "after": "for j in range(i + 2, len(l)):"
+ },
+ {
+  "id": "m002.py",
+  "line": 22,
+  "before": "for k in range(j + 1, len(l)):",
+  "after": "for k in range(j - 1, len(l)):"
+ },
+ {
+  "id": "m003.py",
+  "line": 22,
+  "before": "for k in range(j + 1, len(l)):",
+  "after": "for k in range(j + 2, len(l)):"
+ },
+ {
+  "id": "m004.py",
+  "line": 23,
+  "before": "if l[i] + l[j] + l[k] == 0:",
+  "after": "if l[i] - l[j] + l[k] == 0:"
+ },
+ {
+  "id": "m005.py",
+  "line": 23,
+  "before": "if l[i] + l[j] + l[k] == 0:",
+  "after": "if l[i] + l[j] - l[k] == 0:"
+ },
+ {
+  "id": "m006.py",
+  "line": 23,
+  "before": "if l[i] + l[j] + l[k] == 0:",
+  "after": "if l[i] + l[j] + l[k] != 0:"
+ },
+ {
+  "id": "m007.py",
+  "line": 23,
+  "before": "if l[i] + l[j] + l[k] == 0:",
+  "after": "if l[i] + l[j] + l[k] == 1:"
+ },
+ {
+  "id": "m008.py",
+  "line": 24,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "id": "m009.py",
+  "line": 25,
+  "before": "return False",
+  "after": "return True"
+ }
+]

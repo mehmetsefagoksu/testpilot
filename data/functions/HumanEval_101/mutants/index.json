@@ -1,0 +1,44 @@
+[
+ {
+  "id": "m000.py",
+  "line": 11,
+  "before": "if not s:",
+  "after": "if  s:"
+ },
+ {
+  "id": "m001.py",
+  "line": 14,
+  "before": "s_list = []",
+  "after": "s_list = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 17,
+  "before": "if letter == ',':",
+  "after": "if letter != ',':"
+ },
+ {
+  "id": "m003.py",
+  "line": 17,
+  "before": "if letter == ',':",
+  "after": "if letter == 'XX,XX':"
+ },
+ {
+  "id": "m004.py",
+  "line": 18,
+  "before": "s_list.append(' ')",
+  "after": "s_list.append('XX XX')"
+ },
+ {
+  "id": "m005.py",
+  "line": 22,
+  "before": "s_list = \"\".join(s_list)",
+  "after": "s_list = \"XXXX\".join(s_list)"
+ },
+ {
+  "id": "m006.py",
+  "line": 22,
+  "before": "s_list = \"\".join(s_list)",
+  "after": "s_list = None"
+ }
+]

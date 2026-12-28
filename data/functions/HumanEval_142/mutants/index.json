@@ -1,0 +1,110 @@
+[
+ {
+  "id": "m000.py",
+  "line": 15,
+  "before": "result =[]",
+  "after": "result = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 17,
+  "before": "if i %3 == 0:",
+  "after": "if i /3 == 0:"
+ },
+ {
+  "id": "m002.py",
+  "line": 17,
+  "before": "if i %3 == 0:",
+  "after": "if i %4 == 0:"
+ },
+ {
+  "id": "m003.py",
+  "line": 17,
+  "before": "if i %3 == 0:",
+  "after": "if i %3 != 0:"
+ },
+ {
+  "id": "m004.py",
+  "line": 17,
+  "before": "if i %3 == 0:",
+  "after": "if i %3 == 1:"
+ },
+ {
+  "id": "m005.py",
+  "line": 18,
+  "before": "result.append(lst[i]**2)",
+  "after": "result.append(lst[i]*2)"
+ },
+ {
+  "id": "m006.py",
+  "line": 18,
+  "before": "result.append(lst[i]**2)",
+  "after": "result.append(lst[i]**3)"
+ },
+ {
+  "id": "m007.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i / 4 == 0 and i%3 != 0:"
+ },
+ {
+  "id": "m008.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 5 == 0 and i%3 != 0:"
+ },
+ {
+  "id": "m009.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 != 0 and i%3 != 0:"
+ },
+ {
+  "id": "m010.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 1 and i%3 != 0:"
+ },
+ {
+  "id": "m011.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 0 and i/3 != 0:"
+ },
+ {
+  "id": "m012.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 0 and i%4 != 0:"
+ },
+ {
+  "id": "m013.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 0 and i%3 == 0:"
+ },
+ {
+  "id": "m014.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 0 and i%3 != 1:"
+ },
+ {
+  "id": "m015.py",
+  "line": 19,
+  "before": "elif i % 4 == 0 and i%3 != 0:",
+  "after": "elif i % 4 == 0 or i%3 != 0:"
+ },
+ {
+  "id": "m016.py",
+  "line": 20,
+  "before": "result.append(lst[i]**3)",
+  "after": "result.append(lst[i]*3)"
+ },
+ {
+  "id": "m017.py",
+  "line": 20,
+  "before": "result.append(lst[i]**3)",
+  "after": "result.append(lst[i]**4)"
+ }
+]

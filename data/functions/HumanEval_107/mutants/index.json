@@ -1,0 +1,158 @@
+[
+ {
+  "id": "m000.py",
+  "line": 26,
+  "before": "return str(n) == str(n)[::-1]",
+  "after": "return str(n) != str(n)[::-1]"
+ },
+ {
+  "id": "m001.py",
+  "line": 26,
+  "before": "return str(n) == str(n)[::-1]",
+  "after": "return str(n) == str(n)[::+1]"
+ },
+ {
+  "id": "m002.py",
+  "line": 26,
+  "before": "return str(n) == str(n)[::-1]",
+  "after": "return str(n) == str(n)[::-2]"
+ },
+ {
+  "id": "m003.py",
+  "line": 28,
+  "before": "even_palindrome_count = 0",
+  "after": "even_palindrome_count = 1"
+ },
+ {
+  "id": "m004.py",
+  "line": 28,
+  "before": "even_palindrome_count = 0",
+  "after": "even_palindrome_count = None"
+ },
+ {
+  "id": "m005.py",
+  "line": 29,
+  "before": "odd_palindrome_count = 0",
+  "after": "odd_palindrome_count = 1"
+ },
+ {
+  "id": "m006.py",
+  "line": 29,
+  "before": "odd_palindrome_count = 0",
+  "after": "odd_palindrome_count = None"
+ },
+ {
+  "id": "m007.py",
+  "line": 31,
+  "before": "for i in range(1, n+1):",
+  "after": "for i in range(2, n+1):"
+ },
+ {
+  "id": "m008.py",
+  "line": 31,
+  "before": "for i in range(1, n+1):",
+  "after": "for i in range(1, n-1):"
+ },
+ {
+  "id": "m009.py",
+  "line": 31,
+  "before": "for i in range(1, n+1):",
+  "after": "for i in range(1, n+2):"
+ },
+ {
+  "id": "m010.py",
+  "line": 32,
+  "before": "if i%2 == 1 and is_palindrome(i):",
+  "after": "if i/2 == 1 and is_palindrome(i):"
+ },
+ {
+  "id": "m011.py",
+  "line": 32,
+  "before": "if i%2 == 1 and is_palindrome(i):",
+  "after": "if i%3 == 1 and is_palindrome(i):"
+ },
+ {
+  "id": "m012.py",
+  "line": 32,
+  "before": "if i%2 == 1 and is_palindrome(i):",
+  "after": "if i%2 != 1 and is_palindrome(i):"
+ },
+ {
+  "id": "m013.py",
+  "line": 32,
+  "before": "if i%2 == 1 and is_palindrome(i):",
+  "after": "if i%2 == 2 and is_palindrome(i):"
+ },
+ {
+  "id": "m014.py",
+  "line": 32,
+  "before": "if i%2 == 1 and is_palindrome(i):",
+  "after": "if i%2 == 1 or is_palindrome(i):"
+ },
+ {
+  "id": "m015.py",
+  "line": 33,
+  "before": "odd_palindrome_count += 1",
+  "after": "odd_palindrome_count = 1"
+ },
+ {
+  "id": "m016.py",
+  "line": 33,
+  "before": "odd_palindrome_count += 1",
+  "after": "odd_palindrome_count -= 1"
+ },
+ {
+  "id": "m017.py",
+  "line": 33,
+  "before": "odd_palindrome_count += 1",
+  "after": "odd_palindrome_count += 2"
+ },
+ {
+  "id": "m018.py",
+  "line": 34,
+  "before": "elif i%2 == 0 and is_palindrome(i):",
+  "after": "elif i/2 == 0 and is_palindrome(i):"
+ },
+ {
+  "id": "m019.py",
+  "line": 34,
+  "before": "elif i%2 == 0 and is_palindrome(i):",
+  "after": "elif i%3 == 0 and is_palindrome(i):"
+ },
+ {
+  "id": "m020.py",
+  "line": 34,
+  "before": "elif i%2 == 0 and is_palindrome(i):",
+  "after": "elif i%2 != 0 and is_palindrome(i):"
+ },
+ {
+  "id": "m021.py",
+  "line": 34,
+  "before": "elif i%2 == 0 and is_palindrome(i):",
+  "after": "elif i%2 == 1 and is_palindrome(i):"
+ },
+ {
+  "id": "m022.py",
+  "line": 34,
+  "before": "elif i%2 == 0 and is_palindrome(i):",
+  "after": "elif i%2 == 0 or is_palindrome(i):"
+ },
+ {
+  "id": "m023.py",
+  "line": 35,
+  "before": "even_palindrome_count += 1",
+  "after": "even_palindrome_count = 1"
+ },
+ {
+  "id": "m024.py",
+  "line": 35,
+  "before": "even_palindrome_count += 1",
+  "after": "even_palindrome_count -= 1"
+ },
+ {
+  "id": "m025.py",
+  "line": 35,
+  "before": "even_palindrome_count += 1",
+  "after": "even_palindrome_count += 2"
+ }
+]

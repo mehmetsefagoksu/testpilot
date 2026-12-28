@@ -1,0 +1,14 @@
+from solution import *
+
+def test_examples():
+    assert total_match([], []) == []
+    assert total_match(['hi', 'admin'], ['hI', 'Hi']) == ['hI', 'Hi']
+    assert total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) == ['hi', 'admin']
+    assert total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) == ['hI', 'hi', 'hi']
+    assert total_match(['4'], ['1', '2', '3', '4', '5']) == ['4']
+
+def test_same_length_returns_first():
+    assert total_match(['abc'], ['xyz']) == ['abc']
+
+def test_second_shorter():
+    assert total_match(['abc', 'def'], ['ab']) == ['ab']

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "m000.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('XX2XX', '3', '5', '7', 'B', 'D')"
+ },
+ {
+  "id": "m001.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('2', 'XX3XX', '5', '7', 'B', 'D')"
+ },
+ {
+  "id": "m002.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('2', '3', 'XX5XX', '7', 'B', 'D')"
+ },
+ {
+  "id": "m003.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('2', '3', '5', 'XX7XX', 'B', 'D')"
+ },
+ {
+  "id": "m004.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('2', '3', '5', '7', 'XXBXX', 'D')"
+ },
+ {
+  "id": "m005.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = ('2', '3', '5', '7', 'B', 'XXDXX')"
+ },
+ {
+  "id": "m006.py",
+  "line": 20,
+  "before": "primes = ('2', '3', '5', '7', 'B', 'D')",
+  "after": "primes = None"
+ },
+ {
+  "id": "m007.py",
+  "line": 21,
+  "before": "total = 0",
+  "after": "total = 1"
+ },
+ {
+  "id": "m008.py",
+  "line": 21,
+  "before": "total = 0",
+  "after": "total = None"
+ },
+ {
+  "id": "m009.py",
+  "line": 22,
+  "before": "for i in range(0, len(num)):",
+  "after": "for i in range(1, len(num)):"
+ },
+ {
+  "id": "m010.py",
+  "line": 23,
+  "before": "if num[i] in primes:",
+  "after": "if num[i] not in primes:"
+ },
+ {
+  "id": "m011.py",
+  "line": 24,
+  "before": "total += 1",
+  "after": "total = 1"
+ },
+ {
+  "id": "m012.py",
+  "line": 24,
+  "before": "total += 1",
+  "after": "total -= 1"
+ },
+ {
+  "id": "m013.py",
+  "line": 24,
+  "before": "total += 1",
+  "after": "total += 2"
+ }
+]

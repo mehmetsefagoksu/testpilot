@@ -1,0 +1,80 @@
+[
+ {
+  "id": "m000.py",
+  "line": 12,
+  "before": "l = len(b)",
+  "after": "l = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 13,
+  "before": "pat = b + b",
+  "after": "pat = b - b"
+ },
+ {
+  "id": "m002.py",
+  "line": 13,
+  "before": "pat = b + b",
+  "after": "pat = None"
+ },
+ {
+  "id": "m003.py",
+  "line": 14,
+  "before": "for i in range(len(a) - l + 1):",
+  "after": "for i in range(len(a) + l + 1):"
+ },
+ {
+  "id": "m004.py",
+  "line": 14,
+  "before": "for i in range(len(a) - l + 1):",
+  "after": "for i in range(len(a) - l - 1):"
+ },
+ {
+  "id": "m005.py",
+  "line": 14,
+  "before": "for i in range(len(a) - l + 1):",
+  "after": "for i in range(len(a) - l + 2):"
+ },
+ {
+  "id": "m006.py",
+  "line": 15,
+  "before": "for j in range(l + 1):",
+  "after": "for j in range(l - 1):"
+ },
+ {
+  "id": "m007.py",
+  "line": 15,
+  "before": "for j in range(l + 1):",
+  "after": "for j in range(l + 2):"
+ },
+ {
+  "id": "m008.py",
+  "line": 16,
+  "before": "if a[i:i+l] == pat[j:j+l]:",
+  "after": "if a[i:i-l] == pat[j:j+l]:"
+ },
+ {
+  "id": "m009.py",
+  "line": 16,
+  "before": "if a[i:i+l] == pat[j:j+l]:",
+  "after": "if a[i:i+l] != pat[j:j+l]:"
+ },
+ {
+  "id": "m010.py",
+  "line": 16,
+  "before": "if a[i:i+l] == pat[j:j+l]:",
+  "after": "if a[i:i+l] == pat[j:j-l]:"
+ },
+ {
+  "id": "m011.py",
+  "line": 17,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "id": "m012.py",
+  "line": 18,
+  "before": "return False",
+  "after": "return True"
+ }
+]

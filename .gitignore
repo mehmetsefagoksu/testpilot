@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets: NEVER commit the API key
+.env
+
+# Scratch / tool caches
+work/
+/mutants/
+.mutmut-cache
+.coverage
+.DS_Store
+
+# Editor extension files (not part of the project)
+.github/modernize/

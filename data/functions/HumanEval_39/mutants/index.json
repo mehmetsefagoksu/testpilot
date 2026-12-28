@@ -1,0 +1,188 @@
+[
+ {
+  "id": "m000.py",
+  "line": 20,
+  "before": "if p < 2:",
+  "after": "if p <= 2:"
+ },
+ {
+  "id": "m001.py",
+  "line": 20,
+  "before": "if p < 2:",
+  "after": "if p < 3:"
+ },
+ {
+  "id": "m002.py",
+  "line": 21,
+  "before": "return False",
+  "after": "return True"
+ },
+ {
+  "id": "m003.py",
+  "line": 22,
+  "before": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):",
+  "after": "for k in range(3, min(int(math.sqrt(p)) + 1, p - 1)):"
+ },
+ {
+  "id": "m004.py",
+  "line": 22,
+  "before": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):",
+  "after": "for k in range(2, min(int(math.sqrt(p)) - 1, p - 1)):"
+ },
+ {
+  "id": "m005.py",
+  "line": 22,
+  "before": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):",
+  "after": "for k in range(2, min(int(math.sqrt(p)) + 2, p - 1)):"
+ },
+ {
+  "id": "m006.py",
+  "line": 22,
+  "before": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):",
+  "after": "for k in range(2, min(int(math.sqrt(p)) + 1, p + 1)):"
+ },
+ {
+  "id": "m007.py",
+  "line": 22,
+  "before": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):",
+  "after": "for k in range(2, min(int(math.sqrt(p)) + 1, p - 2)):"
+ },
+ {
+  "id": "m008.py",
+  "line": 23,
+  "before": "if p % k == 0:",
+  "after": "if p / k == 0:"
+ },
+ {
+  "id": "m009.py",
+  "line": 23,
+  "before": "if p % k == 0:",
+  "after": "if p % k != 0:"
+ },
+ {
+  "id": "m010.py",
+  "line": 23,
+  "before": "if p % k == 0:",
+  "after": "if p % k == 1:"
+ },
+ {
+  "id": "m011.py",
+  "line": 24,
+  "before": "return False",
+  "after": "return True"
+ },
+ {
+  "id": "m012.py",
+  "line": 25,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "id": "m013.py",
+  "line": 26,
+  "before": "f = [0, 1]",
+  "after": "f = [1, 1]"
+ },
+ {
+  "id": "m014.py",
+  "line": 26,
+  "before": "f = [0, 1]",
+  "after": "f = [0, 2]"
+ },
+ {
+  "id": "m015.py",
+  "line": 26,
+  "before": "f = [0, 1]",
+  "after": "f = None"
+ },
+ {
+  "id": "m016.py",
+  "line": 27,
+  "before": "while True:",
+  "after": "while False:"
+ },
+ {
+  "id": "m017.py",
+  "line": 28,
+  "before": "f.append(f[-1] + f[-2])",
+  "after": "f.append(f[+1] + f[-2])"
+ },
+ {
+  "id": "m018.py",
+  "line": 28,
+  "before": "f.append(f[-1] + f[-2])",
+  "after": "f.append(f[-2] + f[-2])"
+ },
+ {
+  "id": "m019.py",
+  "line": 28,
+  "before": "f.append(f[-1] + f[-2])",
+  "after": "f.append(f[-1] - f[-2])"
+ },
+ {
+  "id": "m020.py",
+  "line": 28,
+  "before": "f.append(f[-1] + f[-2])",
+  "after": "f.append(f[-1] + f[+2])"
+ },
+ {
+  "id": "m021.py",
+  "line": 28,
+  "before": "f.append(f[-1] + f[-2])",
+  "after": "f.append(f[-1] + f[-3])"
+ },
+ {
+  "id": "m022.py",
+  "line": 29,
+  "before": "if is_prime(f[-1]):",
+  "after": "if is_prime(f[+1]):"
+ },
+ {
+  "id": "m023.py",
+  "line": 29,
+  "before": "if is_prime(f[-1]):",
+  "after": "if is_prime(f[-2]):"
+ },
+ {
+  "id": "m024.py",
+  "line": 30,
+  "before": "n -= 1",
+  "after": "n = 1"
+ },
+ {
+  "id": "m025.py",
+  "line": 30,
+  "before": "n -= 1",
+  "after": "n += 1"
+ },
+ {
+  "id": "m026.py",
+  "line": 30,
+  "before": "n -= 1",
+  "after": "n -= 2"
+ },
+ {
+  "id": "m027.py",
+  "line": 31,
+  "before": "if n == 0:",
+  "after": "if n != 0:"
+ },
+ {
+  "id": "m028.py",
+  "line": 31,
+  "before": "if n == 0:",
+  "after": "if n == 1:"
+ },
+ {
+  "id": "m029.py",
+  "line": 32,
+  "before": "return f[-1]",
+  "after": "return f[+1]"
+ },
+ {
+  "id": "m030.py",
+  "line": 32,
+  "before": "return f[-1]",
+  "after": "return f[-2]"
+ }
+]

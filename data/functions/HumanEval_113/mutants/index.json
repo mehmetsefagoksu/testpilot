@@ -1,0 +1,116 @@
+[
+ {
+  "id": "m000.py",
+  "line": 14,
+  "before": "res = []",
+  "after": "res = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 16,
+  "before": "n = sum(int(d)%2==1 for d in arr)",
+  "after": "n = sum(int(d)/2==1 for d in arr)"
+ },
+ {
+  "id": "m002.py",
+  "line": 16,
+  "before": "n = sum(int(d)%2==1 for d in arr)",
+  "after": "n = sum(int(d)%3==1 for d in arr)"
+ },
+ {
+  "id": "m003.py",
+  "line": 16,
+  "before": "n = sum(int(d)%2==1 for d in arr)",
+  "after": "n = sum(int(d)%2!=1 for d in arr)"
+ },
+ {
+  "id": "m004.py",
+  "line": 16,
+  "before": "n = sum(int(d)%2==1 for d in arr)",
+  "after": "n = sum(int(d)%2==2 for d in arr)"
+ },
+ {
+  "id": "m005.py",
+  "line": 16,
+  "before": "n = sum(int(d)%2==1 for d in arr)",
+  "after": "n = None"
+ },
+ {
+  "id": "m006.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"XXthe number of odd elements XX\" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m007.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" - str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m008.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) - \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m009.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"XXn the strXX\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m010.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"- str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m011.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) -\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m012.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"XXng XX\"+ str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m013.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"- str(n) +\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m014.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) -\" of the \"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m015.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\"XX of the XX\"+ str(n) +\"nput.\")"
+ },
+ {
+  "id": "m016.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"- str(n) +\"nput.\")"
+ },
+ {
+  "id": "m017.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) -\"nput.\")"
+ },
+ {
+  "id": "m018.py",
+  "line": 17,
+  "before": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"nput.\")",
+  "after": "res.append(\"the number of odd elements \" + str(n) + \"n the str\"+ str(n) +\"ng \"+ str(n) +\" of the \"+ str(n) +\"XXnput.XX\")"
+ }
+]

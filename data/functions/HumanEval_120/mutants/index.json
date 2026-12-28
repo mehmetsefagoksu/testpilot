@@ -1,0 +1,26 @@
+[
+ {
+  "id": "m000.py",
+  "line": 27,
+  "before": "if k == 0:",
+  "after": "if k != 0:"
+ },
+ {
+  "id": "m001.py",
+  "line": 27,
+  "before": "if k == 0:",
+  "after": "if k == 1:"
+ },
+ {
+  "id": "m002.py",
+  "line": 30,
+  "before": "ans = arr[-k:]",
+  "after": "ans = arr[+k:]"
+ },
+ {
+  "id": "m003.py",
+  "line": 30,
+  "before": "ans = arr[-k:]",
+  "after": "ans = None"
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "m000.py",
+  "line": 9,
+  "before": "result = []",
+  "after": "result = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 12,
+  "before": "result.append(string[:i+1])",
+  "after": "result.append(string[:i-1])"
+ },
+ {
+  "id": "m002.py",
+  "line": 12,
+  "before": "result.append(string[:i+1])",
+  "after": "result.append(string[:i+2])"
+ }
+]

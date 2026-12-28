@@ -1,0 +1,50 @@
+[
+ {
+  "id": "m000.py",
+  "line": 16,
+  "before": "vowels = \"aeiouAEIOU\"",
+  "after": "vowels = \"XXaeiouAEIOUXX\""
+ },
+ {
+  "id": "m001.py",
+  "line": 16,
+  "before": "vowels = \"aeiouAEIOU\"",
+  "after": "vowels = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 17,
+  "before": "vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])",
+  "after": "vowels_replace = dict([(i, chr(ord(i) - 2)) for i in vowels])"
+ },
+ {
+  "id": "m003.py",
+  "line": 17,
+  "before": "vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])",
+  "after": "vowels_replace = dict([(i, chr(ord(i) + 3)) for i in vowels])"
+ },
+ {
+  "id": "m004.py",
+  "line": 17,
+  "before": "vowels_replace = dict([(i, chr(ord(i) + 2)) for i in vowels])",
+  "after": "vowels_replace = None"
+ },
+ {
+  "id": "m005.py",
+  "line": 18,
+  "before": "message = message.swapcase()",
+  "after": "message = None"
+ },
+ {
+  "id": "m006.py",
+  "line": 19,
+  "before": "return ''.join([vowels_replace[i] if i in vowels else i for i in message])",
+  "after": "return 'XXXX'.join([vowels_replace[i] if i in vowels else i for i in message])"
+ },
+ {
+  "id": "m007.py",
+  "line": 19,
+  "before": "return ''.join([vowels_replace[i] if i in vowels else i for i in message])",
+  "after": "return ''.join([vowels_replace[i] if i not in vowels else i for i in message])"
+ }
+]

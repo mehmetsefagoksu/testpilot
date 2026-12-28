@@ -1,0 +1,146 @@
+[
+ {
+  "id": "m000.py",
+  "line": 22,
+  "before": "if value.count('.') == 1:",
+  "after": "if value.count('XX.XX') == 1:"
+ },
+ {
+  "id": "m001.py",
+  "line": 22,
+  "before": "if value.count('.') == 1:",
+  "after": "if value.count('.') != 1:"
+ },
+ {
+  "id": "m002.py",
+  "line": 22,
+  "before": "if value.count('.') == 1:",
+  "after": "if value.count('.') == 2:"
+ },
+ {
+  "id": "m003.py",
+  "line": 24,
+  "before": "while (value[-1] == '0'):",
+  "after": "while (value[+1] == '0'):"
+ },
+ {
+  "id": "m004.py",
+  "line": 24,
+  "before": "while (value[-1] == '0'):",
+  "after": "while (value[-2] == '0'):"
+ },
+ {
+  "id": "m005.py",
+  "line": 24,
+  "before": "while (value[-1] == '0'):",
+  "after": "while (value[-1] != '0'):"
+ },
+ {
+  "id": "m006.py",
+  "line": 24,
+  "before": "while (value[-1] == '0'):",
+  "after": "while (value[-1] == 'XX0XX'):"
+ },
+ {
+  "id": "m007.py",
+  "line": 25,
+  "before": "value = value[:-1]",
+  "after": "value = value[:+1]"
+ },
+ {
+  "id": "m008.py",
+  "line": 25,
+  "before": "value = value[:-1]",
+  "after": "value = value[:-2]"
+ },
+ {
+  "id": "m009.py",
+  "line": 25,
+  "before": "value = value[:-1]",
+  "after": "value = None"
+ },
+ {
+  "id": "m010.py",
+  "line": 27,
+  "before": "num = float(value)",
+  "after": "num = None"
+ },
+ {
+  "id": "m011.py",
+  "line": 28,
+  "before": "if value[-2:] == '.5':",
+  "after": "if value[+2:] == '.5':"
+ },
+ {
+  "id": "m012.py",
+  "line": 28,
+  "before": "if value[-2:] == '.5':",
+  "after": "if value[-3:] == '.5':"
+ },
+ {
+  "id": "m013.py",
+  "line": 28,
+  "before": "if value[-2:] == '.5':",
+  "after": "if value[-2:] != '.5':"
+ },
+ {
+  "id": "m014.py",
+  "line": 28,
+  "before": "if value[-2:] == '.5':",
+  "after": "if value[-2:] == 'XX.5XX':"
+ },
+ {
+  "id": "m015.py",
+  "line": 29,
+  "before": "if num > 0:",
+  "after": "if num >= 0:"
+ },
+ {
+  "id": "m016.py",
+  "line": 29,
+  "before": "if num > 0:",
+  "after": "if num > 1:"
+ },
+ {
+  "id": "m017.py",
+  "line": 30,
+  "before": "res = ceil(num)",
+  "after": "res = None"
+ },
+ {
+  "id": "m018.py",
+  "line": 32,
+  "before": "res = floor(num)",
+  "after": "res = None"
+ },
+ {
+  "id": "m019.py",
+  "line": 33,
+  "before": "elif len(value) > 0:",
+  "after": "elif len(value) >= 0:"
+ },
+ {
+  "id": "m020.py",
+  "line": 33,
+  "before": "elif len(value) > 0:",
+  "after": "elif len(value) > 1:"
+ },
+ {
+  "id": "m021.py",
+  "line": 34,
+  "before": "res = int(round(num))",
+  "after": "res = None"
+ },
+ {
+  "id": "m022.py",
+  "line": 36,
+  "before": "res = 0",
+  "after": "res = 1"
+ },
+ {
+  "id": "m023.py",
+  "line": 36,
+  "before": "res = 0",
+  "after": "res = None"
+ }
+]

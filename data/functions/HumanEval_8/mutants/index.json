@@ -1,0 +1,50 @@
+[
+ {
+  "id": "m000.py",
+  "line": 12,
+  "before": "sum_value = 0",
+  "after": "sum_value = 1"
+ },
+ {
+  "id": "m001.py",
+  "line": 12,
+  "before": "sum_value = 0",
+  "after": "sum_value = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 13,
+  "before": "prod_value = 1",
+  "after": "prod_value = 2"
+ },
+ {
+  "id": "m003.py",
+  "line": 13,
+  "before": "prod_value = 1",
+  "after": "prod_value = None"
+ },
+ {
+  "id": "m004.py",
+  "line": 16,
+  "before": "sum_value += n",
+  "after": "sum_value = n"
+ },
+ {
+  "id": "m005.py",
+  "line": 16,
+  "before": "sum_value += n",
+  "after": "sum_value -= n"
+ },
+ {
+  "id": "m006.py",
+  "line": 17,
+  "before": "prod_value *= n",
+  "after": "prod_value = n"
+ },
+ {
+  "id": "m007.py",
+  "line": 17,
+  "before": "prod_value *= n",
+  "after": "prod_value /= n"
+ }
+]

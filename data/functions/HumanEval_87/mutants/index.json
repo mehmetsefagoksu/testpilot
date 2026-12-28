@@ -1,0 +1,44 @@
+[
+ {
+  "id": "m000.py",
+  "line": 22,
+  "before": "coords = [(i, j) for i in range(len(lst)) for j in range(len(lst[i])) if lst[i][j] == x]",
+  "after": "coords = [(i, j) for i in range(len(lst)) for j in range(len(lst[i])) if lst[i][j] != x]"
+ },
+ {
+  "id": "m001.py",
+  "line": 22,
+  "before": "coords = [(i, j) for i in range(len(lst)) for j in range(len(lst[i])) if lst[i][j] == x]",
+  "after": "coords = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 23,
+  "before": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+  "after": "return sorted(sorted(coords, key=lambda x: x[2], reverse=True), key=lambda x: x[0])"
+ },
+ {
+  "id": "m003.py",
+  "line": 23,
+  "before": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+  "after": "return sorted(sorted(coords, key=lambda x: None, reverse=True), key=lambda x: x[0])"
+ },
+ {
+  "id": "m004.py",
+  "line": 23,
+  "before": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+  "after": "return sorted(sorted(coords, key=lambda x: x[1], reverse=False), key=lambda x: x[0])"
+ },
+ {
+  "id": "m005.py",
+  "line": 23,
+  "before": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+  "after": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[1])"
+ },
+ {
+  "id": "m006.py",
+  "line": 23,
+  "before": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: x[0])",
+  "after": "return sorted(sorted(coords, key=lambda x: x[1], reverse=True), key=lambda x: None)"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "m000.py",
+  "line": 13,
+  "before": "mean = sum(numbers) / len(numbers)",
+  "after": "mean = sum(numbers) * len(numbers)"
+ },
+ {
+  "id": "m001.py",
+  "line": 13,
+  "before": "mean = sum(numbers) / len(numbers)",
+  "after": "mean = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 14,
+  "before": "return sum(abs(x - mean) for x in numbers) / len(numbers)",
+  "after": "return sum(abs(x + mean) for x in numbers) / len(numbers)"
+ },
+ {
+  "id": "m003.py",
+  "line": 14,
+  "before": "return sum(abs(x - mean) for x in numbers) / len(numbers)",
+  "after": "return sum(abs(x - mean) for x in numbers) * len(numbers)"
+ }
+]

@@ -1,0 +1,18 @@
+import pytest
+from solution import maximum
+
+def test_example_1():
+    assert maximum([-3, -4, 5], 3) == [-4, -3, 5]
+
+def test_example_2():
+    assert maximum([4, -4, 4], 2) == [4, 4]
+
+def test_example_3():
+    assert maximum([-3, 2, 1, 2, -1, -2, 1], 1) == [2]
+
+def test_k_is_zero():
+    assert maximum([1, 2, 3], 0) == []
+
+def test_k_equals_len():
+    arr = [3, 1, 2]
+    assert maximum(arr, 3) == [1, 2, 3]

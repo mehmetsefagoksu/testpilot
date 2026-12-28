@@ -1,0 +1,38 @@
+[
+ {
+  "id": "m000.py",
+  "line": 11,
+  "before": "if not numbers:",
+  "after": "if  numbers:"
+ },
+ {
+  "id": "m001.py",
+  "line": 14,
+  "before": "result = []",
+  "after": "result = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 16,
+  "before": "for n in numbers[:-1]:",
+  "after": "for n in numbers[:+1]:"
+ },
+ {
+  "id": "m003.py",
+  "line": 16,
+  "before": "for n in numbers[:-1]:",
+  "after": "for n in numbers[:-2]:"
+ },
+ {
+  "id": "m004.py",
+  "line": 20,
+  "before": "result.append(numbers[-1])",
+  "after": "result.append(numbers[+1])"
+ },
+ {
+  "id": "m005.py",
+  "line": 20,
+  "before": "result.append(numbers[-1])",
+  "after": "result.append(numbers[-2])"
+ }
+]

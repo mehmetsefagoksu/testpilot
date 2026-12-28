@@ -1,0 +1,68 @@
+[
+ {
+  "id": "m000.py",
+  "line": 21,
+  "before": "if isinstance(x,int) and isinstance(y,int) and isinstance(z,int):",
+  "after": "if isinstance(x,int) or isinstance(y,int) and isinstance(z,int):"
+ },
+ {
+  "id": "m001.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x-y==z) or (x+z==y) or (y+z==x):"
+ },
+ {
+  "id": "m002.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y!=z) or (x+z==y) or (y+z==x):"
+ },
+ {
+  "id": "m003.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y==z) or (x-z==y) or (y+z==x):"
+ },
+ {
+  "id": "m004.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y==z) or (x+z!=y) or (y+z==x):"
+ },
+ {
+  "id": "m005.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y==z) or (x+z==y) or (y-z==x):"
+ },
+ {
+  "id": "m006.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y==z) or (x+z==y) or (y+z!=x):"
+ },
+ {
+  "id": "m007.py",
+  "line": 22,
+  "before": "if (x+y==z) or (x+z==y) or (y+z==x):",
+  "after": "if (x+y==z) and (x+z==y) or (y+z==x):"
+ },
+ {
+  "id": "m008.py",
+  "line": 23,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "id": "m009.py",
+  "line": 24,
+  "before": "return False",
+  "after": "return True"
+ },
+ {
+  "id": "m010.py",
+  "line": 25,
+  "before": "return False",
+  "after": "return True"
+ }
+]

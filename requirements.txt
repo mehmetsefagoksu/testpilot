@@ -1,0 +1,11 @@
+# Host-side dependencies (agent + evaluation). The sandbox has its own (sandbox/Dockerfile).
+langchain>=1.0,<2
+langchain-openai>=1.0,<2
+langchain-anthropic>=1.0,<2
+langchain-google-genai>=3.0,<5
+python-dotenv>=1.0
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+streamlit>=1.60
+mcp>=1.10,<2  # MCP server (app/mcp_server.py)

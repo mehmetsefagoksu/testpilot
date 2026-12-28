@@ -1,0 +1,116 @@
+[
+ {
+  "id": "m000.py",
+  "line": 22,
+  "before": "new_lst = []",
+  "after": "new_lst = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 24,
+  "before": "flg = 0",
+  "after": "flg = 1"
+ },
+ {
+  "id": "m002.py",
+  "line": 24,
+  "before": "flg = 0",
+  "after": "flg = None"
+ },
+ {
+  "id": "m003.py",
+  "line": 25,
+  "before": "if len(word) == 1:",
+  "after": "if len(word) != 1:"
+ },
+ {
+  "id": "m004.py",
+  "line": 25,
+  "before": "if len(word) == 1:",
+  "after": "if len(word) == 2:"
+ },
+ {
+  "id": "m005.py",
+  "line": 26,
+  "before": "flg = 1",
+  "after": "flg = 2"
+ },
+ {
+  "id": "m006.py",
+  "line": 26,
+  "before": "flg = 1",
+  "after": "flg = None"
+ },
+ {
+  "id": "m007.py",
+  "line": 27,
+  "before": "for i in range(2, len(word)):",
+  "after": "for i in range(3, len(word)):"
+ },
+ {
+  "id": "m008.py",
+  "line": 28,
+  "before": "if len(word)%i == 0:",
+  "after": "if len(word)/i == 0:"
+ },
+ {
+  "id": "m009.py",
+  "line": 28,
+  "before": "if len(word)%i == 0:",
+  "after": "if len(word)%i != 0:"
+ },
+ {
+  "id": "m010.py",
+  "line": 28,
+  "before": "if len(word)%i == 0:",
+  "after": "if len(word)%i == 1:"
+ },
+ {
+  "id": "m011.py",
+  "line": 29,
+  "before": "flg = 1",
+  "after": "flg = 2"
+ },
+ {
+  "id": "m012.py",
+  "line": 29,
+  "before": "flg = 1",
+  "after": "flg = None"
+ },
+ {
+  "id": "m013.py",
+  "line": 30,
+  "before": "if flg == 0 or len(word) == 2:",
+  "after": "if flg != 0 or len(word) == 2:"
+ },
+ {
+  "id": "m014.py",
+  "line": 30,
+  "before": "if flg == 0 or len(word) == 2:",
+  "after": "if flg == 1 or len(word) == 2:"
+ },
+ {
+  "id": "m015.py",
+  "line": 30,
+  "before": "if flg == 0 or len(word) == 2:",
+  "after": "if flg == 0 or len(word) != 2:"
+ },
+ {
+  "id": "m016.py",
+  "line": 30,
+  "before": "if flg == 0 or len(word) == 2:",
+  "after": "if flg == 0 or len(word) == 3:"
+ },
+ {
+  "id": "m017.py",
+  "line": 30,
+  "before": "if flg == 0 or len(word) == 2:",
+  "after": "if flg == 0 and len(word) == 2:"
+ },
+ {
+  "id": "m018.py",
+  "line": 32,
+  "before": "return \" \".join(new_lst)",
+  "after": "return \"XX XX\".join(new_lst)"
+ }
+]

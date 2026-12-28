@@ -1,0 +1,68 @@
+[
+ {
+  "id": "m000.py",
+  "line": 13,
+  "before": "ans = 0",
+  "after": "ans = 1"
+ },
+ {
+  "id": "m001.py",
+  "line": 13,
+  "before": "ans = 0",
+  "after": "ans = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 14,
+  "before": "for i in range(len(arr) // 2):",
+  "after": "for i in range(len(arr) / 2):"
+ },
+ {
+  "id": "m003.py",
+  "line": 14,
+  "before": "for i in range(len(arr) // 2):",
+  "after": "for i in range(len(arr) // 3):"
+ },
+ {
+  "id": "m004.py",
+  "line": 15,
+  "before": "if arr[i] != arr[len(arr) - i - 1]:",
+  "after": "if arr[i] == arr[len(arr) - i - 1]:"
+ },
+ {
+  "id": "m005.py",
+  "line": 15,
+  "before": "if arr[i] != arr[len(arr) - i - 1]:",
+  "after": "if arr[i] != arr[len(arr) + i - 1]:"
+ },
+ {
+  "id": "m006.py",
+  "line": 15,
+  "before": "if arr[i] != arr[len(arr) - i - 1]:",
+  "after": "if arr[i] != arr[len(arr) - i + 1]:"
+ },
+ {
+  "id": "m007.py",
+  "line": 15,
+  "before": "if arr[i] != arr[len(arr) - i - 1]:",
+  "after": "if arr[i] != arr[len(arr) - i - 2]:"
+ },
+ {
+  "id": "m008.py",
+  "line": 16,
+  "before": "ans += 1",
+  "after": "ans = 1"
+ },
+ {
+  "id": "m009.py",
+  "line": 16,
+  "before": "ans += 1",
+  "after": "ans -= 1"
+ },
+ {
+  "id": "m010.py",
+  "line": 16,
+  "before": "ans += 1",
+  "after": "ans += 2"
+ }
+]

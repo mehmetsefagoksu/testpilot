@@ -1,0 +1,50 @@
+[
+ {
+  "id": "m000.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'XXoXX': 4, 'o|': 2, '.|': 1}"
+ },
+ {
+  "id": "m001.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'o': 5, 'o|': 2, '.|': 1}"
+ },
+ {
+  "id": "m002.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'o': 4, 'XXo|XX': 2, '.|': 1}"
+ },
+ {
+  "id": "m003.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'o': 4, 'o|': 3, '.|': 1}"
+ },
+ {
+  "id": "m004.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'o': 4, 'o|': 2, 'XX.|XX': 1}"
+ },
+ {
+  "id": "m005.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = {'o': 4, 'o|': 2, '.|': 2}"
+ },
+ {
+  "id": "m006.py",
+  "line": 17,
+  "before": "note_map = {'o': 4, 'o|': 2, '.|': 1}",
+  "after": "note_map = None"
+ },
+ {
+  "id": "m007.py",
+  "line": 18,
+  "before": "return [note_map[x] for x in music_string.split(' ') if x]",
+  "after": "return [note_map[x] for x in music_string.split('XX XX') if x]"
+ }
+]

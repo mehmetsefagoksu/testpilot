@@ -1,0 +1,32 @@
+[
+ {
+  "id": "m000.py",
+  "line": 10,
+  "before": "min_number = min(numbers)",
+  "after": "min_number = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 11,
+  "before": "max_number = max(numbers)",
+  "after": "max_number = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 12,
+  "before": "return [(x - min_number) / (max_number - min_number) for x in numbers]",
+  "after": "return [(x + min_number) / (max_number - min_number) for x in numbers]"
+ },
+ {
+  "id": "m003.py",
+  "line": 12,
+  "before": "return [(x - min_number) / (max_number - min_number) for x in numbers]",
+  "after": "return [(x - min_number) * (max_number - min_number) for x in numbers]"
+ },
+ {
+  "id": "m004.py",
+  "line": 12,
+  "before": "return [(x - min_number) / (max_number - min_number) for x in numbers]",
+  "after": "return [(x - min_number) / (max_number + min_number) for x in numbers]"
+ }
+]

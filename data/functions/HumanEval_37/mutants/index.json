@@ -1,0 +1,56 @@
+[
+ {
+  "id": "m000.py",
+  "line": 12,
+  "before": "evens = l[::2]",
+  "after": "evens = l[::3]"
+ },
+ {
+  "id": "m001.py",
+  "line": 12,
+  "before": "evens = l[::2]",
+  "after": "evens = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 13,
+  "before": "odds = l[1::2]",
+  "after": "odds = l[2::2]"
+ },
+ {
+  "id": "m003.py",
+  "line": 13,
+  "before": "odds = l[1::2]",
+  "after": "odds = l[1::3]"
+ },
+ {
+  "id": "m004.py",
+  "line": 13,
+  "before": "odds = l[1::2]",
+  "after": "odds = None"
+ },
+ {
+  "id": "m005.py",
+  "line": 15,
+  "before": "ans = []",
+  "after": "ans = None"
+ },
+ {
+  "id": "m006.py",
+  "line": 18,
+  "before": "if len(evens) > len(odds):",
+  "after": "if len(evens) >= len(odds):"
+ },
+ {
+  "id": "m007.py",
+  "line": 19,
+  "before": "ans.append(evens[-1])",
+  "after": "ans.append(evens[+1])"
+ },
+ {
+  "id": "m008.py",
+  "line": 19,
+  "before": "ans.append(evens[-1])",
+  "after": "ans.append(evens[-2])"
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "m000.py",
+  "line": 15,
+  "before": "result = []",
+  "after": "result = None"
+ },
+ {
+  "id": "m001.py",
+  "line": 17,
+  "before": "n_consonants = 0",
+  "after": "n_consonants = 1"
+ },
+ {
+  "id": "m002.py",
+  "line": 17,
+  "before": "n_consonants = 0",
+  "after": "n_consonants = None"
+ },
+ {
+  "id": "m003.py",
+  "line": 18,
+  "before": "for i in range(0, len(word)):",
+  "after": "for i in range(1, len(word)):"
+ },
+ {
+  "id": "m004.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower()  in [\"a\",\"e\",\"i\",\"o\",\"u\"]:"
+ },
+ {
+  "id": "m005.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower() not in [\"XXaXX\",\"e\",\"i\",\"o\",\"u\"]:"
+ },
+ {
+  "id": "m006.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower() not in [\"a\",\"XXeXX\",\"i\",\"o\",\"u\"]:"
+ },
+ {
+  "id": "m007.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower() not in [\"a\",\"e\",\"XXiXX\",\"o\",\"u\"]:"
+ },
+ {
+  "id": "m008.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"XXoXX\",\"u\"]:"
+ },
+ {
+  "id": "m009.py",
+  "line": 19,
+  "before": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"u\"]:",
+  "after": "if word[i].lower() not in [\"a\",\"e\",\"i\",\"o\",\"XXuXX\"]:"
+ },
+ {
+  "id": "m010.py",
+  "line": 20,
+  "before": "n_consonants += 1",
+  "after": "n_consonants = 1"
+ },
+ {
+  "id": "m011.py",
+  "line": 20,
+  "before": "n_consonants += 1",
+  "after": "n_consonants -= 1"
+ },
+ {
+  "id": "m012.py",
+  "line": 20,
+  "before": "n_consonants += 1",
+  "after": "n_consonants += 2"
+ },
+ {
+  "id": "m013.py",
+  "line": 21,
+  "before": "if n_consonants == n:",
+  "after": "if n_consonants != n:"
+ }
+]

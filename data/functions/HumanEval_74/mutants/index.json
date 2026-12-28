@@ -1,0 +1,56 @@
+[
+ {
+  "id": "m000.py",
+  "line": 16,
+  "before": "l1 = 0",
+  "after": "l1 = 1"
+ },
+ {
+  "id": "m001.py",
+  "line": 16,
+  "before": "l1 = 0",
+  "after": "l1 = None"
+ },
+ {
+  "id": "m002.py",
+  "line": 18,
+  "before": "l1 += len(st)",
+  "after": "l1 = len(st)"
+ },
+ {
+  "id": "m003.py",
+  "line": 18,
+  "before": "l1 += len(st)",
+  "after": "l1 -= len(st)"
+ },
+ {
+  "id": "m004.py",
+  "line": 20,
+  "before": "l2 = 0",
+  "after": "l2 = 1"
+ },
+ {
+  "id": "m005.py",
+  "line": 20,
+  "before": "l2 = 0",
+  "after": "l2 = None"
+ },
+ {
+  "id": "m006.py",
+  "line": 22,
+  "before": "l2 += len(st)",
+  "after": "l2 = len(st)"
+ },
+ {
+  "id": "m007.py",
+  "line": 22,
+  "before": "l2 += len(st)",
+  "after": "l2 -= len(st)"
+ },
+ {
+  "id": "m008.py",
+  "line": 24,
+  "before": "if l1 <= l2:",
+  "after": "if l1 < l2:"
+ }
+]

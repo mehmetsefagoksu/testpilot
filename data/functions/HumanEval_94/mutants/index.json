@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m000.py",
+  "line": 16,
+  "before": "for i in range(2,int(n**0.5)+1):",
+  "after": "for i in range(3,int(n**0.5)+1):"
+ },
+ {
+  "id": "m001.py",
+  "line": 16,
+  "before": "for i in range(2,int(n**0.5)+1):",
+  "after": "for i in range(2,int(n*0.5)+1):"
+ },
+ {
+  "id": "m002.py",
+  "line": 16,
+  "before": "for i in range(2,int(n**0.5)+1):",
+  "after": "for i in range(2,int(n**1.5)+1):"
+ },
+ {
+  "id": "m003.py",
+  "line": 16,
+  "before": "for i in range(2,int(n**0.5)+1):",
+  "after": "for i in range(2,int(n**0.5)-1):"
+ },
+ {
+  "id": "m004.py",
+  "line": 16,
+  "before": "for i in range(2,int(n**0.5)+1):",
+  "after": "for i in range(2,int(n**0.5)+2):"
+ },
+ {
+  "id": "m005.py",
+  "line": 17,
+  "before": "if n%i==0:",
+  "after": "if n/i==0:"
+ },
+ {
+  "id": "m006.py",
+  "line": 17,
+  "before": "if n%i==0:",
+  "after": "if n%i!=0:"
+ },
+ {
+  "id": "m007.py",
+  "line": 17,
+  "before": "if n%i==0:",
+  "after": "if n%i==1:"
+ },
+ {
+  "id": "m008.py",
+  "line": 18,
+  "before": "return False",
+  "after": "return True"
+ },
+ {
+  "id": "m009.py",
+  "line": 20,
+  "before": "return True",
+  "after": "return False"
+ },
+ {
+  "id": "m010.py",
+  "line": 21,
+  "before": "maxx = 0",
+  "after": "maxx = 1"
+ },
+ {
+  "id": "m011.py",
+  "line": 21,
+  "before": "maxx = 0",
+  "after": "maxx = None"
+ },
+ {
+  "id": "m012.py",
+  "line": 22,
+  "before": "i = 0",
+  "after": "i = 1"
+ },
+ {
+  "id": "m013.py",
+  "line": 22,
+  "before": "i = 0",
+  "after": "i = None"
+ },
+ {
+  "id": "m014.py",
+  "line": 23,
+  "before": "while i < len(lst):",
+  "after": "while i <= len(lst):"
+ },
+ {
+  "id": "m015.py",
+  "line": 24,
+  "before": "if(lst[i] > maxx and isPrime(lst[i])):",
+  "after": "if(lst[i] >= maxx and isPrime(lst[i])):"
+ },
+ {
+  "id": "m016.py",
+  "line": 24,
+  "before": "if(lst[i] > maxx and isPrime(lst[i])):",
+  "after": "if(lst[i] > maxx or isPrime(lst[i])):"
+ },
+ {
+  "id": "m017.py",
+  "line": 25,
+  "before": "maxx = lst[i]",
+  "after": "maxx = None"
+ },
+ {
+  "id": "m018.py",
+  "line": 26,
+  "before": "i+=1",
+  "after": "i=1"
+ },
+ {
+  "id": "m019.py",
+  "line": 26,
+  "before": "i+=1",
+  "after": "i-=1"
+ },
+ {
+  "id": "m020.py",
+  "line": 26,
+  "before": "i+=1",
+  "after": "i+=2"
+ },
+ {
+  "id": "m021.py",
+  "line": 27,
+  "before": "result = sum(int(digit) for digit in str(maxx))",
+  "after": "result = None"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "m000.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"XXMercuryXX\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m001.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"XXVenusXX\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m002.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"XXEarthXX\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m003.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"XXMarsXX\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m004.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"XXJupiterXX\", \"Saturn\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m005.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"XXSaturnXX\", \"Uranus\", \"Neptune\")"
+ },
+ {
+  "id": "m006.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"XXUranusXX\", \"Neptune\")"
+ },
+ {
+  "id": "m007.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"XXNeptuneXX\")"
+ },
+ {
+  "id": "m008.py",
+  "line": 18,
+  "before": "planet_names = (\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\")",
+  "after": "planet_names = None"
+ },
+ {
+  "id": "m009.py",
+  "line": 19,
+  "before": "if planet1 not in planet_names or planet2 not in planet_names or planet1 == planet2:",
+  "after": "if planet1  in planet_names or planet2 not in planet_names or planet1 == planet2:"
+ },
+ {
+  "id": "m010.py",
+  "line": 19,
+  "before": "if planet1 not in planet_names or planet2 not in planet_names or planet1 == planet2:",
+  "after": "if planet1 not in planet_names or planet2  in planet_names or planet1 == planet2:"
+ },
+ {
+  "id": "m011.py",
+  "line": 19,
+  "before": "if planet1 not in planet_names or planet2 not in planet_names or planet1 == planet2:",
+  "after": "if planet1 not in planet_names or planet2 not in planet_names or planet1 != planet2:"
+ },
+ {
+  "id": "m012.py",
+  "line": 19,
+  "before": "if planet1 not in planet_names or planet2 not in planet_names or planet1 == planet2:",
+  "after": "if planet1 not in planet_names and planet2 not in planet_names or planet1 == planet2:"
+ },
+ {
+  "id": "m013.py",
+  "line": 21,
+  "before": "planet1_index = planet_names.index(planet1)",
+  "after": "planet1_index = None"
+ },
+ {
+  "id": "m014.py",
+  "line": 22,
+  "before": "planet2_index = planet_names.index(planet2)",
+  "after": "planet2_index = None"
+ },
+ {
+  "id": "m015.py",
+  "line": 23,
+  "before": "if planet1_index < planet2_index:",
+  "after": "if planet1_index <= planet2_index:"
+ },
+ {
+  "id": "m016.py",
+  "line": 24,
+  "before": "return (planet_names[planet1_index + 1: planet2_index])",
+  "after": "return (planet_names[planet1_index - 1: planet2_index])"
+ },
+ {
+  "id": "m017.py",
+  "line": 24,
+  "before": "return (planet_names[planet1_index + 1: planet2_index])",
+  "after": "return (planet_names[planet1_index + 2: planet2_index])"
+ },
+ {
+  "id": "m018.py",
+  "line": 26,
+  "before": "return (planet_names[planet2_index + 1 : planet1_index])",
+  "after": "return (planet_names[planet2_index - 1 : planet1_index])"
+ },
+ {
+  "id": "m019.py",
+  "line": 26,
+  "before": "return (planet_names[planet2_index + 1 : planet1_index])",
+  "after": "return (planet_names[planet2_index + 2 : planet1_index])"
+ }
+]
